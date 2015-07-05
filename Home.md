@@ -38,11 +38,13 @@ Poor cvg_map.msf format does not display map details properly on GPS.
 
  `    def craft_description_file(self):`
          `descfile = ';Map Support File: Contains Meta Data Information about the Image\r\n'`
-         `descfile += 'IMG_NAME = %s\r\n' % (self.map_name)`
+         `descfile += 'IMG_NAME = %s\r\n' % (self.map_name) # Name of map displayed not filename`
          `descfile += 'PRODUCT = %s\r\n' % (self.map_group)`
          `descfile += 'PROVIDER = %s\r\n' % (self.map_prov)`
          `descfile += 'IMG_DATE = %s\r\n' % (time.strftime('%d.%m.%Y %H:%M:%S'))`
          `descfile += 'IMG_VERSION = %s\r\n' % (self.map_ver)`
+         `descfile += 'MAP_COUNT = %s\r\n' % (self.map_count)`
+         `descfile += 'IMAGE_BB = %s\r\n' % (self.map_bbox('????')) # %f, %f' % tl, %f, %f' % br - test`
          `descfile += 'Version = 31\r\n'    # this line is a bug`
          `descfile += 'BUILD=\r\n'          # this line serves no purpose`
          `descfile += 'VENDOR_ID = -1\r\n'  # this line serves no purpose`
