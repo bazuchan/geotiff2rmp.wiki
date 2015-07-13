@@ -43,8 +43,6 @@ license is unclear, due to no license file in RMPCreator project - ask antalos@g
 
 Convert map to WGS84 projection:
 * gdalwarp -t_srs WGS84 -tr 0.00014 0.000077 -overwrite Arbalet-MO_All_300DPI.map arbalet_wgs84.tiff
-* The _correct_ command is gdaltransform. I don't know the syntax.
-* best to break up large maps and make into individual rmp maps or combine into single rmp map.
 
 Run GeoTiff2RMP:
 * python geotiff2rmp.py -o arbalet.rmp -n "Arbalet Topo" arbalet_wgs84.tiff
